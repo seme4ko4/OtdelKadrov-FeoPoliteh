@@ -165,12 +165,74 @@ SELECT 'Волков Сергей Дмитриевич', '1987-07-21', 'Мужс
        (SELECT Id FROM Departments WHERE Code='ОСА'), (SELECT Id FROM Positions WHERE Title='Мастер производственного обучения')
 WHERE NOT EXISTS (SELECT 1 FROM Employees WHERE FullName='Волков Сергей Дмитриевич');
 
+INSERT INTO Employees (FullName, BirthDate, Gender, Phone, Email, HireDate, ExperienceYears, Status, DepartmentId, PositionId)
+SELECT 'Миронова Светлана Анатольевна', '1975-03-12', 'Женский', '+7 (978) 111-22-11', 'mironova@feopoliteh.ru', '2011-08-20', 15, 'Работает',
+       (SELECT Id FROM Departments WHERE Code='АДМ'), (SELECT Id FROM Positions WHERE Title='Заместитель директора по УР')
+WHERE NOT EXISTS (SELECT 1 FROM Employees WHERE FullName='Миронова Светлана Анатольевна');
+
+INSERT INTO Employees (FullName, BirthDate, Gender, Phone, Email, HireDate, ExperienceYears, Status, DepartmentId, PositionId)
+SELECT 'Захарова Татьяна Викторовна', '1979-10-05', 'Женский', '+7 (978) 111-22-12', 'zaharova@feopoliteh.ru', '2013-04-01', 13, 'Работает',
+       (SELECT Id FROM Departments WHERE Code='АДМ'), (SELECT Id FROM Positions WHERE Title='Главный бухгалтер')
+WHERE NOT EXISTS (SELECT 1 FROM Employees WHERE FullName='Захарова Татьяна Викторовна');
+
+INSERT INTO Employees (FullName, BirthDate, Gender, Phone, Email, HireDate, ExperienceYears, Status, DepartmentId, PositionId)
+SELECT 'Никитин Артём Валерьевич', '1991-07-18', 'Мужской', '+7 (978) 111-22-13', 'nikitin@feopoliteh.ru', '2020-09-01', 6, 'Работает',
+       (SELECT Id FROM Departments WHERE Code='ОИТ'), (SELECT Id FROM Positions WHERE Title='Преподаватель')
+WHERE NOT EXISTS (SELECT 1 FROM Employees WHERE FullName='Никитин Артём Валерьевич');
+
+INSERT INTO Employees (FullName, BirthDate, Gender, Phone, Email, HireDate, ExperienceYears, Status, DepartmentId, PositionId)
+SELECT 'Сидоренко Анна Юрьевна', '1994-11-24', 'Женский', '+7 (978) 111-22-14', 'sidorenko@feopoliteh.ru', '2022-09-01', 4, 'Работает',
+       (SELECT Id FROM Departments WHERE Code='ОИТ'), (SELECT Id FROM Positions WHERE Title='Лаборант')
+WHERE NOT EXISTS (SELECT 1 FROM Employees WHERE FullName='Сидоренко Анна Юрьевна');
+
+INSERT INTO Employees (FullName, BirthDate, Gender, Phone, Email, HireDate, ExperienceYears, Status, DepartmentId, PositionId)
+SELECT 'Орлов Владислав Игоревич', '1986-04-09', 'Мужской', '+7 (978) 111-22-15', 'orlov@feopoliteh.ru', '2017-09-01', 9, 'Работает',
+       (SELECT Id FROM Departments WHERE Code='ОСА'), (SELECT Id FROM Positions WHERE Title='Преподаватель высшей категории')
+WHERE NOT EXISTS (SELECT 1 FROM Employees WHERE FullName='Орлов Владислав Игоревич');
+
+INSERT INTO Employees (FullName, BirthDate, Gender, Phone, Email, HireDate, ExperienceYears, Status, DepartmentId, PositionId)
+SELECT 'Кузнецова Екатерина Романовна', '1992-01-16', 'Женский', '+7 (978) 111-22-16', 'kuznetsova@feopoliteh.ru', '2021-09-01', 5, 'В отпуске',
+       (SELECT Id FROM Departments WHERE Code='ОСА'), (SELECT Id FROM Positions WHERE Title='Преподаватель')
+WHERE NOT EXISTS (SELECT 1 FROM Employees WHERE FullName='Кузнецова Екатерина Романовна');
+
+INSERT INTO Employees (FullName, BirthDate, Gender, Phone, Email, HireDate, ExperienceYears, Status, DepartmentId, PositionId)
+SELECT 'Белов Николай Степанович', '1980-08-29', 'Мужской', '+7 (978) 111-22-17', 'belov@feopoliteh.ru', '2014-09-01', 12, 'Работает',
+       (SELECT Id FROM Departments WHERE Code='ЭПО'), (SELECT Id FROM Positions WHERE Title='Преподаватель высшей категории')
+WHERE NOT EXISTS (SELECT 1 FROM Employees WHERE FullName='Белов Николай Степанович');
+
+INSERT INTO Employees (FullName, BirthDate, Gender, Phone, Email, HireDate, ExperienceYears, Status, DepartmentId, PositionId)
+SELECT 'Морозова Дарья Алексеевна', '1995-06-03', 'Женский', '+7 (978) 111-22-18', 'morozova@feopoliteh.ru', '2023-02-01', 3, 'Работает',
+       (SELECT Id FROM Departments WHERE Code='ОКД'), (SELECT Id FROM Positions WHERE Title='Специалист по кадрам')
+WHERE NOT EXISTS (SELECT 1 FROM Employees WHERE FullName='Морозова Дарья Алексеевна');
+
+INSERT INTO Employees (FullName, BirthDate, Gender, Phone, Email, HireDate, ExperienceYears, Status, DepartmentId, PositionId)
+SELECT 'Попов Евгений Геннадьевич', '1984-12-14', 'Мужской', '+7 (978) 111-22-19', 'popov@feopoliteh.ru', '2016-09-01', 10, 'На больничном',
+       (SELECT Id FROM Departments WHERE Code='ЦКО'), (SELECT Id FROM Positions WHERE Title='Преподаватель')
+WHERE NOT EXISTS (SELECT 1 FROM Employees WHERE FullName='Попов Евгений Геннадьевич');
+
+INSERT INTO Employees (FullName, BirthDate, Gender, Phone, Email, HireDate, ExperienceYears, Status, DepartmentId, PositionId)
+SELECT 'Фёдорова Людмила Борисовна', '1974-05-22', 'Женский', '+7 (978) 111-22-20', 'fedorova@feopoliteh.ru', '2010-09-01', 16, 'Работает',
+       (SELECT Id FROM Departments WHERE Code='ЦКО'), (SELECT Id FROM Positions WHERE Title='Преподаватель высшей категории')
+WHERE NOT EXISTS (SELECT 1 FROM Employees WHERE FullName='Фёдорова Людмила Борисовна');
+
+INSERT INTO Employees (FullName, BirthDate, Gender, Phone, Email, HireDate, ExperienceYears, Status, DepartmentId, PositionId)
+SELECT 'Литвиненко Виктор Петрович', '1969-09-08', 'Мужской', '+7 (978) 111-22-21', 'litvinenko@feopoliteh.ru', '2012-03-15', 14, 'Работает',
+       (SELECT Id FROM Departments WHERE Code='ХОЗ'), (SELECT Id FROM Positions WHERE Title='Заведующий отделением')
+WHERE NOT EXISTS (SELECT 1 FROM Employees WHERE FullName='Литвиненко Виктор Петрович');
+
+INSERT INTO Employees (FullName, BirthDate, Gender, Phone, Email, HireDate, ExperienceYears, Status, DepartmentId, PositionId)
+SELECT 'Зайцев Денис Олегович', '1996-03-27', 'Мужской', '+7 (978) 111-22-22', 'zaitsev@feopoliteh.ru', '2024-09-01', 2, 'Работает',
+       (SELECT Id FROM Departments WHERE Code='ОИТ'), (SELECT Id FROM Positions WHERE Title='Лаборант')
+WHERE NOT EXISTS (SELECT 1 FROM Employees WHERE FullName='Зайцев Денис Олегович');
+
 -- Кадровые приказы
 INSERT OR IGNORE INTO Orders (OrderNumber, OrderDate, OrderType, EmployeeId, Reason) VALUES
 ('№ 104-К', '2019-09-01', 'Приём на работу', (SELECT Id FROM Employees WHERE FullName='Петров Алексей Сергеевич'), 'Трудовой договор № 45 от 01.09.2019'),
 ('№ 118-К', '2021-02-15', 'Приём на работу', (SELECT Id FROM Employees WHERE FullName='Кравченко Максим Андреевич'), 'Трудовой договор № 12 от 15.02.2021'),
 ('№ 205-К', '2024-09-02', 'Перевод', (SELECT Id FROM Employees WHERE FullName='Мельников Дмитрий Олегович'), 'Назначение заведующим отделением ИТ'),
-('№ 042-К', '2026-05-18', 'Поощрение', (SELECT Id FROM Employees WHERE FullName='Борисова Марина Александровна'), 'Благодарность за подготовку призёров олимпиады');
+('№ 042-К', '2026-05-18', 'Поощрение', (SELECT Id FROM Employees WHERE FullName='Борисова Марина Александровна'), 'Благодарность за подготовку призёров олимпиады'),
+('№ 089-К', '2024-09-01', 'Приём на работу', (SELECT Id FROM Employees WHERE FullName='Зайцев Денис Олегович'), 'Трудовой договор № 67 от 01.09.2024'),
+('№ 112-К', '2026-10-12', 'Командировка', (SELECT Id FROM Employees WHERE FullName='Миронова Светлана Анатольевна'), 'Семинар руководителей СПО в г. Симферополь');
 
 -- Отпуска и больничные
 INSERT INTO Leaves (EmployeeId, LeaveType, StartDate, EndDate, Note)
@@ -180,3 +242,11 @@ WHERE NOT EXISTS (SELECT 1 FROM Leaves WHERE Note='Основной оплачи
 INSERT INTO Leaves (EmployeeId, LeaveType, StartDate, EndDate, Note)
 SELECT (SELECT Id FROM Employees WHERE FullName='Савченко Ирина Владимировна'), 'Больничный', '2026-11-20', '2026-11-27', 'Листок нетрудоспособности ЭЛН-78412'
 WHERE NOT EXISTS (SELECT 1 FROM Leaves WHERE Note='Листок нетрудоспособности ЭЛН-78412');
+
+INSERT INTO Leaves (EmployeeId, LeaveType, StartDate, EndDate, Note)
+SELECT (SELECT Id FROM Employees WHERE FullName='Кузнецова Екатерина Романовна'), 'Учебный отпуск', '2026-11-25', '2026-12-10', 'Справка-вызов на сессию в магистратуре'
+WHERE NOT EXISTS (SELECT 1 FROM Leaves WHERE Note='Справка-вызов на сессию в магистратуре');
+
+INSERT INTO Leaves (EmployeeId, LeaveType, StartDate, EndDate, Note)
+SELECT (SELECT Id FROM Employees WHERE FullName='Попов Евгений Геннадьевич'), 'Больничный', '2026-11-28', '2026-12-05', 'Листок нетрудоспособности ЭЛН-90215'
+WHERE NOT EXISTS (SELECT 1 FROM Leaves WHERE Note='Листок нетрудоспособности ЭЛН-90215');
