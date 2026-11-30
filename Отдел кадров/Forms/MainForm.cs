@@ -9,12 +9,9 @@ namespace OtdelKadrov.Forms;
 /// <summary>
 /// Главное окно информационной системы «Отдел кадров» с разграничением прав доступа.
 /// </summary>
-public sealed class MainForm : Form
+public sealed partial class MainForm : Form
 {
     private readonly UserSession _session;
-    private readonly TabControl _tabControl = new();
-    private readonly ToolStripStatusLabel _statusCountLabel = new();
-    private readonly ToolStripStatusLabel _statusRoleLabel = new() { Spring = true, TextAlign = ContentAlignment.MiddleRight };
 
     // Таблицы данных
     private readonly DataGridView _gridEmployees = new();
@@ -44,59 +41,34 @@ public sealed class MainForm : Form
 
     public bool ReloginRequested { get; private set; }
 
+    // Конструктор без параметров (требуется для открытия формы в визуальном конструкторе Visual Studio)
+    public MainForm() : this(new UserSession { Login = "admin", FullName = "Администратор", Role = "Admin" })
+    {
+    }
+
     public MainForm(UserSession session)
     {
         _session = session;
-        InitializeUi();
+        InitializeComponent();
+        InitializeRuntimeUi();
     }
 
     // После создания окна загружаем фильтры и данные во все доступные вкладки
     protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
+        if (DesignMode) return;
         LoadDepartmentFilter();
         LoadAllTabs();
     }
 
-    private void InitializeUi()
+    private void InitializeRuntimeUi()
     {
         Text = $"Отдел кадров — Феодосийский политехнический техникум [{_session.RoleDisplayName}]";
-        StartPosition = FormStartPosition.CenterScreen;
-        MinimumSize = new Size(1050, 650);
-        Size = new Size(1220, 740);
-        BackColor = Color.FromArgb(245, 247, 250);
-        Font = new Font("Segoe UI", 9.5F);
+        lblUserInfo.Text = $"{_session.FullName}\n{_session.RoleDisplayName}";
+        btnTheme.Text = ThemeManager.IsDark ? "Светлый режим" : "Тёмный режим";
+        _statusRoleLabel.Text = $"Пользователь: {_session.Login} | {_session.RoleDisplayName}";
 
-        // Верхняя шапка
-        var header = new Panel
-        {
-            Dock = DockStyle.Top,
-            Height = 68,
-            BackColor = Color.White,
-            Padding = new Padding(16, 10, 16, 10)
-        };
-
-        var headerDivider = new Panel
-        {
-            Dock = DockStyle.Top,
-            Height = 1,
-            Tag = "divider"
-        };
-
-        var lblHeaderTitle = new Label
-        {
-            Text = "ГБОУ ПО «Феодосийский политехнический техникум» — Отдел кадров",
-            Font = new Font("Segoe UI", 12.5F, FontStyle.Bold),
-            AutoSize = true,
-            Location = new Point(16, 10)
-        };
-
-        var linkSite = new LinkLabel
-        {
-            Text = "feopoliteh.ru",
-            AutoSize = true,
-            Location = new Point(17, 38)
-        };
         linkSite.LinkClicked += (_, _) =>
         {
             try
@@ -106,36 +78,12 @@ public sealed class MainForm : Form
             catch { }
         };
 
-        var rightPanel = new FlowLayoutPanel
-        {
-            Dock = DockStyle.Right,
-            AutoSize = true,
-            FlowDirection = FlowDirection.RightToLeft,
-            WrapContents = false,
-            BackColor = Color.Transparent,
-            Padding = new Padding(0, 6, 0, 0)
-        };
-
-        var btnLogout = new Button
-        {
-            Text = "Сменить пользователя",
-            AutoSize = true,
-            Height = 32,
-            Margin = new Padding(8, 2, 0, 0)
-        };
         btnLogout.Click += (_, _) =>
         {
             ReloginRequested = true;
             Close();
         };
 
-        var btnTheme = new Button
-        {
-            Text = ThemeManager.IsDark ? "Светлый режим" : "Тёмный режим",
-            AutoSize = true,
-            Height = 32,
-            Margin = new Padding(8, 2, 0, 0)
-        };
         btnTheme.Click += (_, _) =>
         {
             ThemeManager.IsDark = !ThemeManager.IsDark;
@@ -143,25 +91,6 @@ public sealed class MainForm : Form
             ThemeManager.Apply(this);
         };
 
-        var lblUserInfo = new Label
-        {
-            Text = $"{_session.FullName}\n{_session.RoleDisplayName}",
-            TextAlign = ContentAlignment.MiddleRight,
-            AutoSize = true,
-            Margin = new Padding(0, 1, 8, 0)
-        };
-
-        rightPanel.Controls.Add(btnLogout);
-        rightPanel.Controls.Add(btnTheme);
-        rightPanel.Controls.Add(lblUserInfo);
-
-        header.Controls.Add(rightPanel);
-        header.Controls.Add(lblHeaderTitle);
-        header.Controls.Add(linkSite);
-
-        // Вкладки
-        _tabControl.Dock = DockStyle.Fill;
-        _tabControl.Padding = new Point(12, 6);
         _tabControl.SelectedIndexChanged += (_, _) => UpdateStatusBar();
 
         _tabControl.TabPages.Add(CreateEmployeesTab());
@@ -177,20 +106,6 @@ public sealed class MainForm : Form
         {
             _tabControl.TabPages.Add(CreateUsersTab());
         }
-
-        // Статус-бар
-        var statusStrip = new StatusStrip
-        {
-            BackColor = Color.White
-        };
-        statusStrip.Items.Add(_statusCountLabel);
-        statusStrip.Items.Add(_statusRoleLabel);
-        _statusRoleLabel.Text = $"Пользователь: {_session.Login} | {_session.RoleDisplayName}";
-
-        Controls.Add(_tabControl);
-        Controls.Add(headerDivider);
-        Controls.Add(header);
-        Controls.Add(statusStrip);
 
         ThemeManager.Apply(this);
     }
