@@ -35,7 +35,7 @@ partial class MainForm
         this.lblHeaderTitle = new System.Windows.Forms.Label();
         this.linkSite = new System.Windows.Forms.LinkLabel();
         this.headerDivider = new System.Windows.Forms.Panel();
-        this._tabControl = new System.Windows.Forms.TabControl();
+        this._tabControl = new OtdelKadrov.ThemedTabControl();
         this.statusStrip = new System.Windows.Forms.StatusStrip();
         this._statusCountLabel = new System.Windows.Forms.ToolStripStatusLabel();
         this._statusRoleLabel = new System.Windows.Forms.ToolStripStatusLabel();
@@ -109,7 +109,7 @@ partial class MainForm
         // lblHeaderTitle
         // 
         this.lblHeaderTitle.AutoSize = true;
-        this.lblHeaderTitle.Font = new System.Drawing.Font("Segoe UI", 12.5F, System.Drawing.FontStyle.Bold);
+        this.lblHeaderTitle.Font = new System.Drawing.Font("Segoe UI", 11.5F, System.Drawing.FontStyle.Bold);
         this.lblHeaderTitle.Location = new System.Drawing.Point(16, 10);
         this.lblHeaderTitle.Name = "lblHeaderTitle";
         this.lblHeaderTitle.Size = new System.Drawing.Size(526, 23);
@@ -203,7 +203,7 @@ partial class MainForm
     private System.Windows.Forms.Label lblHeaderTitle;
     private System.Windows.Forms.LinkLabel linkSite;
     private System.Windows.Forms.Panel headerDivider;
-    private System.Windows.Forms.TabControl _tabControl;
+    private OtdelKadrov.ThemedTabControl _tabControl;
     private System.Windows.Forms.StatusStrip statusStrip;
     private System.Windows.Forms.ToolStripStatusLabel _statusCountLabel;
     private System.Windows.Forms.ToolStripStatusLabel _statusRoleLabel;

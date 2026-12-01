@@ -93,6 +93,11 @@ public static class ThemeManager
             case ComboBox cmb:
                 cmb.BackColor = InputBack;
                 cmb.ForeColor = TextPrimary;
+                cmb.FlatStyle = FlatStyle.Flat;
+                cmb.DrawMode = DrawMode.OwnerDrawFixed;
+                cmb.DrawItem -= ComboBox_DrawItem;
+                cmb.DrawItem += ComboBox_DrawItem;
+                cmb.Invalidate();
                 break;
 
             case NumericUpDown num:
@@ -108,6 +113,7 @@ public static class ThemeManager
             case TabControl tab:
                 tab.BackColor = WindowBack;
                 tab.ForeColor = TextPrimary;
+                tab.Invalidate();
                 break;
 
             case Panel panel when panel.Tag as string == "divider":
@@ -147,5 +153,90 @@ public static class ThemeManager
         grid.AlternatingRowsDefaultCellStyle.ForeColor = TextPrimary;
         grid.AlternatingRowsDefaultCellStyle.SelectionBackColor = grid.DefaultCellStyle.SelectionBackColor;
         grid.AlternatingRowsDefaultCellStyle.SelectionForeColor = TextPrimary;
+    }
+
+    // Пользовательская отрисовка ComboBox, чтобы фон и текст оставались тёмными в тёмной теме
+    private static void ComboBox_DrawItem(object? sender, DrawItemEventArgs e)
+    {
+        if (sender is not ComboBox cmb || e.Index < 0) return;
+
+        bool selected = (e.State & DrawItemState.Selected) == DrawItemState.Selected;
+        Color back = selected
+            ? (IsDark ? Color.FromArgb(68, 88, 118) : Color.FromArgb(224, 234, 246))
+            : InputBack;
+
+        using var bgBrush = new SolidBrush(back);
+        e.Graphics.FillRectangle(bgBrush, e.Bounds);
+
+        string text = cmb.GetItemText(cmb.Items[e.Index]);
+        TextRenderer.DrawText(
+            e.Graphics,
+            text,
+            cmb.Font,
+            e.Bounds,
+            TextPrimary,
+            TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+    }
+}
+
+/// <summary>
+/// TabControl с поддержкой светлой и тёмной темы без белых системных полос.
+/// </summary>
+public sealed class ThemedTabControl : TabControl
+{
+    public ThemedTabControl()
+    {
+        SetStyle(
+            ControlStyles.UserPaint |
+            ControlStyles.AllPaintingInWmPaint |
+            ControlStyles.OptimizedDoubleBuffer |
+            ControlStyles.ResizeRedraw,
+            true);
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        // Заливаем весь фон контрола (включая область справа от вкладок) цветом текущей темы
+        using var windowBrush = new SolidBrush(ThemeManager.WindowBack);
+        e.Graphics.FillRectangle(windowBrush, ClientRectangle);
+
+        if (TabCount == 0) return;
+
+        // Рисуем линию под вкладками
+        var firstRect = GetTabRect(0);
+        int lineY = firstRect.Bottom;
+        using var borderPen = new Pen(ThemeManager.DividerColor);
+        e.Graphics.DrawLine(borderPen, 0, lineY, Width, lineY);
+
+        // Отрисовываем каждый корешок вкладки
+        for (int i = 0; i < TabCount; i++)
+        {
+            var rect = GetTabRect(i);
+            bool isSelected = SelectedIndex == i;
+
+            Color tabBack = isSelected
+                ? (ThemeManager.IsDark ? Color.FromArgb(52, 54, 58) : Color.White)
+                : (ThemeManager.IsDark ? Color.FromArgb(34, 34, 38) : Color.FromArgb(242, 242, 242));
+
+            using var tabBrush = new SolidBrush(tabBack);
+            e.Graphics.FillRectangle(tabBrush, rect);
+            e.Graphics.DrawRectangle(borderPen, rect.X, rect.Y, rect.Width, rect.Height);
+
+            if (isSelected)
+            {
+                // Скрываем нижнюю границу у активной вкладки
+                using var hideBottomPen = new Pen(tabBack);
+                e.Graphics.DrawLine(hideBottomPen, rect.X + 1, rect.Bottom, rect.Right - 1, rect.Bottom);
+            }
+
+            using var tabFont = isSelected ? new Font(Font, FontStyle.Bold) : new Font(Font, FontStyle.Regular);
+            TextRenderer.DrawText(
+                e.Graphics,
+                TabPages[i].Text,
+                tabFont,
+                rect,
+                ThemeManager.TextPrimary,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+        }
     }
 }
